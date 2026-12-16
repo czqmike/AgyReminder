@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="archGrad" x1="26" y1="26" x2="96" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBC04"/>
+      <stop offset="28%" stop-color="#34A853"/>
+      <stop offset="65%" stop-color="#4285F4"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="archWarm" x1="60" y1="24" x2="94" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#EA4335" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#4285F4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glassBody" x1="82" y1="16" x2="104" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6CA8FF" stop-opacity="0.94"/>
+      <stop offset="50%" stop-color="#367EF5" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#165CD6" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="glassDome" x1="94" y1="17" x2="94" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.56"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glassRim" x1="94" y1="17" x2="94" y2="55" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8"/>
+      <stop offset="52%" stop-color="#BAE0FF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#8ED6FF" stop-opacity="0.52"/>
+    </linearGradient>
+    <clipPath id="badgeClip">
+      <circle cx="94" cy="36" r="19"/>
+    </clipPath>
+    <filter id="softShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#06163A" flood-opacity="0.36"/>
+    </filter>
+  </defs>
+
+  <path d="M26 104 C39 74, 47 26, 62 26 C77 26, 85 74, 98 104 C86 104, 79 84, 62 84 C45 84, 38 104, 26 104 Z" fill="url(#archGrad)"/>
+  <path d="M26 104 C39 74, 47 26, 62 26 C77 26, 85 74, 98 104 C86 104, 79 84, 62 84 C45 84, 38 104, 26 104 Z" fill="url(#archWarm)"/>
+
+  <g filter="url(#softShadow)">
+    <circle cx="94" cy="36" r="19" fill="url(#glassBody)"/>
+    <g clip-path="url(#badgeClip)">
+      <ellipse cx="94" cy="26" rx="22" ry="13" fill="url(#glassDome)"/>
+    </g>
+    <circle cx="94" cy="36" r="18.2" fill="none" stroke="url(#glassRim)" stroke-width="1.6"/>
+    <text x="94" y="37" text-anchor="middle" dominant-baseline="central"
+          font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">3</text>
+  </g>
+</svg>

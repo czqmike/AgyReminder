@@ -1,0 +1,22 @@
+{
+  "name": "agy-reminder",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "description": "Windows taskbar top-right translucent glass numeric badge reminder plugin for Antigravity, inspired by CodexReminder.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "validate": "agy plugin validate --strict .",
+    "check": "npm test && npm run validate",
+    "probe": "node scripts/cli.mjs probe",
+    "status": "node scripts/cli.mjs status",
+    "test:badge": "node scripts/cli.mjs test 1",
+    "clear": "node scripts/cli.mjs clear",
+    "purge": "node scripts/cli.mjs purge",
+    "install:global": "node scripts/cli.mjs install-global"
+  },
+  "license": "MIT"
+}

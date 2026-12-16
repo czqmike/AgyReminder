@@ -1,0 +1,26 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "taskbar-reminder",
+  "displayName": "Taskbar Reminder",
+  "version": "1.0.1",
+  "description": "Shows a Windows taskbar top-right numeric badge when conversations request permission, ask a question, or finish tasks, and auto-clears per conversation.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Test the taskbar badge and show current unread reminder status",
+    "Clear all unread taskbar badge counts",
+    "Switch taskbar badge mode between top-right overlay and native SetOverlayIcon"
+  ],
+  "author": {
+    "name": "czqmike",
+    "url": "https://github.com/czqmike"
+  },
+  "repository": "https://github.com/czqmike/AgyReminder",
+  "license": "MIT",
+  "keywords": [
+    "taskbar",
+    "badge",
+    "reminder",
+    "notification",
+    "windows"
+  ]
+}
