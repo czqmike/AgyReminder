@@ -35,13 +35,13 @@ Run the matching command with `node`:
   ```powershell
   node "$env:USERPROFILE\.gemini\config\plugins\taskbar-reminder\scripts\cli.mjs" purge
   ```
-- **Switch badge visual style** (`accent` default Antigravity liquid-glass blue, `fluent` coral-red gradient, `minimal` borderless red, `classic` thin white ring):
+- **Switch badge visual style** (`accent` default translucent sky-blue liquid glass, `fluent` `badgeColor` gradient with a theme-aware cutout halo, `minimal` borderless matte `badgeColor` pill, `classic` `badgeColor` fill with a thin white ring):
   ```powershell
   node "$env:USERPROFILE\.gemini\config\plugins\taskbar-reminder\scripts\cli.mjs" config set badgeStyle accent
   node "$env:USERPROFILE\.gemini\config\plugins\taskbar-reminder\scripts\cli.mjs" config set badgeStyle fluent
   node "$env:USERPROFILE\.gemini\config\plugins\taskbar-reminder\scripts\cli.mjs" config set badgeStyle minimal
   ```
-- **Switch badge rendering mode** (`top-right` default vs `native-overlay` bottom-right `ITaskbarList4.SetOverlayIcon`):
+- **Switch badge rendering mode** (`top-right` default vs `native-overlay` `ITaskbarList4.SetOverlayIcon`, placement controlled by Windows):
   ```powershell
   node "$env:USERPROFILE\.gemini\config\plugins\taskbar-reminder\scripts\cli.mjs" config set badgeMode top-right
   node "$env:USERPROFILE\.gemini\config\plugins\taskbar-reminder\scripts\cli.mjs" config set badgeMode native-overlay

@@ -6,6 +6,26 @@ Displays a translucent glass numeric badge on the **top-right corner** of the An
 
 [中文说明](#中文说明)
 
+## Screenshots
+
+### Taskbar badge progression (real capture)
+
+![Real Windows 11 taskbar capture showing the Antigravity icon progressing from idle with no badge to 1, 3, and 12 unread in top-right accent mode](assets/taskbar-badge-flow.png)
+
+*Real Windows 11 24H2 dark taskbar captures at 125% DPI (enlarged 2×), cropped tightly to the `Antigravity` icon using local `test` / `clear` counts. Shown in default `top-right` mode with UIAccess enabled and `accent` style (`badgeOpacity: 0.5`). No user data or other applications are included.*
+
+### Badge styles and rendering modes (real capture)
+
+![Real Windows 11 taskbar capture comparing accent, fluent, minimal, and classic top-right styles alongside native-overlay SetOverlayIcon at unread count 3](assets/taskbar-badge-styles.png)
+
+*Real Windows 11 24H2 dark taskbar captures at 125% DPI (enlarged 2×) at unread count `3` (`badgeColor: #4285F4`, `badgeOpacity: 0.5`). `native-overlay` (`ITaskbarList4.SetOverlayIcon`) is captured with `accent` style; its exact position, size, and alpha compositing are controlled by Windows (rendered over the upper-right of the icon on Windows 11 24H2).*
+
+### System tray icon and floating clear pill (renderer output)
+
+![Direct BadgeHost.exe --render-preview output showing system tray icons for idle, 3, and 12 unread and the floating glass clear pill in normal, hover, and 99+ states](assets/controls-preview.png)
+
+*Rendered directly at 1:1 by `BadgeHost.exe --render-preview` on a blank dark canvas and framed with a title header (not a live desktop capture, to avoid exposing unrelated tray icons or chat content). Generated under a `zh-CN` UI locale (`清除`); non-Chinese locales show `Clear`.*
+
 ## Features
 
 - **Permission prompts, user questions, and task completions**:
@@ -33,7 +53,11 @@ Displays a translucent glass numeric badge on the **top-right corner** of the An
 AgyReminder/
 ├── plugin.json                        # Antigravity plugin manifest
 ├── hooks.json                         # Lifecycle hooks (SessionStart/PreInvocation/PreToolUse/PostToolUse/Stop)
-├── assets/logo.svg                    # Plugin icon
+├── assets/
+│   ├── logo.svg                       # Plugin icon
+│   ├── taskbar-badge-flow.png         # Real Win11 taskbar progression capture
+│   ├── taskbar-badge-styles.png       # Real Win11 styles & native-overlay comparison
+│   └── controls-preview.png           # Tray icon & floating pill output (--render-preview)
 ├── skills/taskbar-reminder/SKILL.md   # /taskbar-reminder chat skill
 ├── scripts/
 │   ├── cli.mjs                        # Management CLI (status, test, clear, config, probe, install-global)
@@ -77,8 +101,8 @@ Stored in `%USERPROFILE%\.gemini\antigravity\plugin_data\taskbar-reminder\config
 | Key | Default | Description |
 | --- | --- | --- |
 | `enabled` | `true` | Enable or disable reminder tracking and badge rendering |
-| `badgeMode` | `"top-right"` | `"top-right"` (UIA top-right overlay, supports pinned Win11 icons) or `"native-overlay"` (`ITaskbarList4.SetOverlayIcon`, bottom-right) |
-| `badgeStyle` | `"accent"` | `"accent"` (translucent sky-blue glass), `"fluent"` (gradient + cutout halo using `badgeColor`), `"minimal"` (borderless matte pill using `badgeColor`), or `"classic"` (thin white ring using `badgeColor`) |
+| `badgeMode` | `"top-right"` | `"top-right"` (UIA top-right overlay, supports pinned Win11 icons) or `"native-overlay"` (`ITaskbarList4.SetOverlayIcon`, placement controlled by Windows) |
+| `badgeStyle` | `"accent"` | `"accent"` (translucent sky-blue glass), `"fluent"` (`badgeColor` gradient with a theme-aware cutout halo), `"minimal"` (borderless matte `badgeColor` pill), or `"classic"` (`badgeColor` fill with a thin white ring) |
 | `badgeOpacity` | `0.5` | Glass translucency (`0.3`–`1.0`) for `accent` style |
 | `showTrayIcon` | `true` | Show Windows system tray icon (left-click clears all, right-click opens menu) |
 | `showFloatingPill` | `true` | Show clickable translucent clear pill in the Antigravity window corner when unread > 0 |
@@ -114,6 +138,26 @@ Digests can still be linked or guessed. Keep the data directory private. A new w
 > 表现与交互参考 [CodexReminder](https://github.com/czqmike/CodexReminder)，全程本地运行、零外部 npm 依赖。
 
 当 Antigravity 后台会话**请求权限**、**提问 / 等待反馈**或**完成任务**时，在 Windows 10/11 任务栏 `Antigravity` 图标**右上角**显示半透明玻璃数字角标；切回对应会话、发送新消息或审批完权限后自动精准清除该会话的计数。
+
+## 实机截图
+
+### 任务栏角标变化（实机截取）
+
+![Windows 11 任务栏实机截图：Antigravity 图标依次显示无角标、1、3、12 未读](assets/taskbar-badge-flow.png)
+
+*以上为 Windows 11 24H2 深色任务栏（125% DPI）实机截取并紧贴 `Antigravity` 图标裁剪后的 2× 放大图，使用本地 `test` / `clear` 测试计数；采用默认 `top-right` 模式（已启用 UIAccess）与 `accent` 样式（`badgeOpacity: 0.5`），不含其他应用或任何个人数据。*
+
+### 样式与渲染模式对比（实机截取）
+
+![Windows 11 任务栏实机截图：未读数为 3 时对比 accent、fluent、minimal、classic 四种右上角样式与 native-overlay 模式](assets/taskbar-badge-styles.png)
+
+*未读数为 `3`、配置 `badgeColor: #4285F4`、`badgeOpacity: 0.5` 下的 Windows 11 24H2（125% DPI）实机截取（2× 放大）。最右侧 `native-overlay`（`ITaskbarList4.SetOverlayIcon`）同样使用 `accent` 样式，其具体位置、尺寸与透明合成由 Windows 系统控制（在 Windows 11 24H2 上显示于图标右上方）。*
+
+### 托盘图标与悬浮清除胶囊（渲染器直出）
+
+![BadgeHost.exe --render-preview 直出预览：托盘空闲、3、12 图标与悬浮玻璃清除胶囊的默认、悬停及 99+ 状态](assets/controls-preview.png)
+
+*由 `BadgeHost.exe --render-preview` 在纯色深底上 1:1 直接渲染输出并添加标题外框（非实机桌面截图，以避免露出无关托盘图标或聊天内容）。在中文系统界面语言下显示 `清除`，非中文环境下显示 `Clear`。*
 
 ## 特性概览
 
